@@ -41,6 +41,13 @@ nav button:hover { color:#102235; }
 .nav-link:hover { background:#eaf2f9; color:#102235; border-color:var(--blue); }
 .hub-link { background:#075985; border-color:#38bdf8; }
 #nav-user-info { white-space:nowrap; font-weight:700; }
+#main-header{flex-wrap:wrap}
+#main-header nav{flex-wrap:wrap;row-gap:6px;width:100%;max-width:100%;min-width:0}
+#main-header nav>*{flex:0 1 auto;min-width:0;max-width:100%}
+#main-header #visit-counter,.header-visits{max-width:100%;white-space:normal;flex:0 0 auto;overflow-wrap:anywhere}
+#main-header #visit-counter b,#visit-count{white-space:nowrap}
+#main-header .brand{min-width:0;flex:1 1 auto}
+#main-header .brand strong,#main-header .brand small{overflow:hidden;text-overflow:ellipsis}
 .header-visits { display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:3px 8px; border:1px solid #537089; border-radius:999px; color:#dbeafe; font-size:.76rem; line-height:1; }
 .header-visits svg { width:15px; height:15px; fill:currentColor; }
 .header-visits b { color:#fff; font-size:.78rem; font-weight:800; }
@@ -2221,10 +2228,59 @@ html.oq-nav-compact #oq-more-panel #visit-counter{padding:10px 12px}
 html[data-theme=dark] #t-body tr.has-progress td{background:rgba(63,178,143,.16)}
 </style>
 
+<script id="oq-inline-header-js">
+/* Owner's header rule: the controls sit inline and evenly spaced, duplicates
+   collapse to one, and whatever does not fit moves into the hamburger drawer
+   that already exists. There is no More panel any more. The visit counter stays
+   inline with its number. */
+(function(){
+  function drawerList(){
+    var d=document.getElementById('oqnav');
+    if(!d) return null;
+    return d.querySelector('ul')||d.querySelector('.oqnav-tools')||d;
+  }
+  function moveToDrawer(el){
+    var list=drawerList();
+    if(!list||!el||el.parentNode===list) return;
+    var li=document.createElement('li');
+    li.className='oqnav-moved';
+    li.appendChild(el);
+    list.appendChild(li);
+  }
+  function tidy(){
+    var header=document.getElementById('main-header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    /* one home entry inline: keep Vocab Home, move the site-hub Home to the drawer */
+    var hub=document.getElementById('hub-home-link');
+    if(hub) moveToDrawer(hub);
+    /* these two belong in the drawer, not in a covering panel */
+    var kids=[].slice.call(nav.querySelectorAll('button,a'));
+    kids.forEach(function(el){
+      var t=(el.textContent||'').trim();
+      if(/^Contact teacher$/i.test(t)||/^Make your own quiz$/i.test(t)) moveToDrawer(el);
+    });
+    /* nothing may sit in a covering panel: it is gone */
+    var m=document.getElementById('oq-more'); if(m&&m.parentNode) m.parentNode.removeChild(m);
+    var pnl=document.getElementById('oq-more-panel'); if(pnl&&pnl.parentNode) pnl.parentNode.removeChild(pnl);
+    document.documentElement.classList.remove('oq-nav-compact');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tidy); else tidy();
+  /* the drawer is built by the shared nav script, so tidy again once it exists */
+  var tries=0;
+  var iv=setInterval(function(){ tidy(); if(++tries>20) clearInterval(iv); },250);
+})();
+</script>
 <script id="oq-nav-compact-js">
 (function(){
   var header=document.getElementById('main-header');
   if(!header)return;
+  /* The owner's rule: header controls stay inline and evenly spaced, and nothing
+     that fits is hidden behind a More panel. This module used to move nav children
+     into a covering panel on narrow screens; it is switched off, and the header
+     wraps instead (see the #main-header rules in the stylesheet). */
+  if(!(window.OQ_INLINE_HEADER === false)) return;
   if(document.getElementById('oq-more'))return;
   var KEEP={'teacher-gear':1,'hub-home-link':1,'global-back-btn':1,'theme-toggle':1,'oq-help-btn':1};
   var more=document.createElement('button');
@@ -2826,6 +2882,8 @@ try{
 <script src="/shared/teacher.js"></script>
 <script src="/shared/footer.js"></script>
 <script src="/shared/nav.js"></script>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/account.js"></script>
 </body>
 </html>
 
