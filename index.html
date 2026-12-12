@@ -46,6 +46,18 @@ nav button:hover { color:#102235; }
 #main-header nav>*{flex:0 1 auto;min-width:0;max-width:100%}
 #main-header #visit-counter,.header-visits{max-width:100%;white-space:normal;flex:0 0 auto;overflow-wrap:anywhere}
 #main-header #visit-counter b,#visit-count{white-space:nowrap}
+@media(max-width:420px){
+  #main-header{padding-left:8px;padding-right:8px;gap:6px}
+  #main-header nav{gap:4px}
+  #main-header #visit-counter{flex:0 0 auto;font-size:.62rem;padding:1px 5px;min-height:30px;gap:3px}
+  #main-header #visit-counter svg{width:12px;height:12px}
+  #main-header nav{gap:2px}
+  #main-header nav>*{padding-inline:.35rem}
+}
+/* the closed drawer sits off-canvas: it must not add width to the page */
+html{overflow-x:hidden}
+#oqnav{max-width:100vw}
+#oqnav .oqnav-wa,#oqnav .oqnav-foot,#oqnav .oqnav-head{max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
 #main-header .brand{min-width:0;flex:1 1 auto}
 #main-header .brand strong,#main-header .brand small{overflow:hidden;text-overflow:ellipsis}
 .header-visits { display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:3px 8px; border:1px solid #537089; border-radius:999px; color:#dbeafe; font-size:.76rem; line-height:1; }
@@ -538,7 +550,7 @@ function playAudio(word){
 function changeZoom(delta){zoomLevel=Math.min(1.5,Math.max(.9,Math.round((zoomLevel+delta)*100)/100));document.documentElement.style.fontSize=(16*zoomLevel)+'px';$('zoom-reset').textContent=Math.round(zoomLevel*100)+'%';}
 function resetZoom(){zoomLevel=1;changeZoom(0);}
 function pausePractice(){if(currentUser&&activeRun&&!activeRun.completed){currentUser.resume=clone(activeRun);saveUser();}}
-function navigate(view,push=true){
+function navigate(view,push=true){var __sameView=(currentView===view);
   if(!currentUser&&!['login','help'].includes(view))return;
   const __prevView=currentView;
   if(currentView==='quiz'&&view!=='quiz')pausePractice();stopAudio();cancelWordSelection();
@@ -548,7 +560,11 @@ function navigate(view,push=true){
   $('global-back-btn').hidden=historyStack.length<2;$('nav-user-info').hidden=!currentUser;
   if(view==='student-dash')updateDashStats();if(view==='progress')renderProgress();
   if(view==='student-dash'&&__prevView&&!['login','student-dash'].includes(__prevView)&&typeof window.vocabCountVisit==='function'){window.vocabCountVisit();}
-  $('main-container').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+  /* Only a real view change returns the page to the top. A navigate() that lands on
+     the view already on screen used to call scrollTo(0,0) as well, and any stray or
+     duplicate navigate while the student was reading pulled the page back up. */
+  $('main-container').focus({preventScroll:true});
+  if(!__sameView)window.scrollTo({top:0,behavior:'instant'});
 }
 function handleLogoClick(){navigate(currentUser?'student-dash':'login');}
 function goBack(){if(historyStack.length>1){historyStack.pop();navigate(historyStack.at(-1),false);}else handleLogoClick();}
