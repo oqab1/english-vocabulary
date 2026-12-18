@@ -1459,26 +1459,31 @@ function build(u,set){const ws=unitWords(u),plan=slotPlan(ws.length);const qs=[]
  const whyWrong={};for(const d of [b[2],b[3],b[4],b[5]]){if(!d||d===w)continue;const dw=byWord.get(d);whyWrong[d]=dw?('“'+String(dw.def).replace(/[.\s]+$/,'')+'” is what '+d+' means, which is not right here.'):(blank&&b[0].indexOf('______')>=0?('“'+b[0].replace('______',d)+'” does not work: '+d+' does not mean “'+dd+'”.'):(d+' is not right here: the answer needs a word meaning “'+dd+'”.'));}
  qs.push({word:w,stem:b[0],correct:b[1],why,whyWrong,options:placeOptions(b[1],[b[2],b[3],b[4],b[5]],plan[i])});});return shuffleArray(qs);}
 function showPick(){$h('hq-pick').hidden=false;$h('hq-play').hidden=true;$h('hq-end').hidden=true;}
-function hqValid(r){return !!r&&typeof r.u==='number'&&typeof r.set==='number'&&Array.isArray(r.qs)&&r.qs.length>0&&Number.isInteger(r.i)&&r.i>=0&&r.i<r.qs.length&&r.qs.every(q=>q&&typeof q.word==='string'&&typeof q.stem==='string'&&Array.isArray(q.options)&&q.options.length>=2&&typeof q.correct==='string');}
-function hqSave(){if(!currentUser||!run)return;try{currentUser.hqResume={u:run.u,set:run.set,i:run.i,score:run.score,log:run.log||[],qs:run.qs,at:new Date().toISOString()};saveUser();}catch(e){}}
+function hqValid(r){return !!r&&r.v===2&&!!r.res&&typeof r.res==='object'&&typeof r.u==='number'&&typeof r.set==='number'&&Array.isArray(r.qs)&&r.qs.length>0&&Number.isInteger(r.i)&&r.i>=0&&r.i<r.qs.length&&r.qs.every(q=>q&&typeof q.word==='string'&&typeof q.stem==='string'&&Array.isArray(q.options)&&q.options.length>=2&&typeof q.correct==='string');}
+function scoreOf(){if(!run)return 0;return Math.min(run.qs.length,Object.values(run.res||{}).filter(r=>r&&r.ok).length);}
+function hqSave(){if(!currentUser||!run)return;try{currentUser.hqResume={v:2,id:run.id,u:run.u,set:run.set,i:run.i,score:scoreOf(),log:run.log||[],res:run.res||{},qs:run.qs,at:new Date().toISOString()};saveUser();}catch(e){}}
 function hqClear(){if(!currentUser)return;try{if(currentUser.hqResume){delete currentUser.hqResume;saveUser();}}catch(e){}}
-function start(set){const u=Number($h('hq-unit').value);run={u,set,qs:build(u,set),i:0,score:0,done:false,answered:false};$h('hq-pick').hidden=true;$h('hq-end').hidden=true;$h('hq-play').hidden=false;render();hqSave();}
-function render(){const q=run.qs[run.i];run.answered=false;$h('hq-count').textContent='Question '+(run.i+1)+' of '+run.qs.length+' · Unit '+run.u+' · Set '+run.set+' · Score '+run.score;
+function start(set){const u=Number($h('hq-unit').value);run={id:'hq-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),u,set,qs:build(u,set),i:0,score:0,res:{},done:false,answered:false};$h('hq-pick').hidden=true;$h('hq-end').hidden=true;$h('hq-play').hidden=false;render();hqSave();}
+function render(){const q=run.qs[run.i];run.res=run.res||{};const done=run.res[run.i];run.answered=!!done;
+ $h('hq-count').textContent='Question '+(run.i+1)+' of '+run.qs.length+' · Unit '+run.u+' · Set '+run.set+' · Score '+scoreOf();
  $h('hq-progress').value=run.i;$h('hq-progress').max=run.qs.length;
- $h('hq-stem').textContent=q.stem.indexOf('______')>=0?q.stem:q.stem;
+ $h('hq-stem').textContent=q.stem;
  $h('hq-instr').textContent=q.stem.indexOf('______')>=0?'Choose the best word to complete the sentence:':'Choose the best answer:';
  $h('hq-options').innerHTML=q.options.map((o,i)=>'<button type="button" data-hq="'+i+'">'+escapeHTML(o)+'</button>').join('');
- $h('hq-feedback').hidden=true;$h('hq-next').hidden=true;}
-function answer(i){if(!run||run.answered)return;run.answered=true;const q=run.qs[run.i],ok=q.options[i]===q.correct;if(ok)run.score++;
+ $h('hq-feedback').hidden=true;$h('hq-next').hidden=true;
+ if(done){const pk=q.options.indexOf(done.pick);showMark(q,pk<0?0:pk,done.ok,true);}}
+function answer(i){if(!run||run.answered)return;const q=run.qs[run.i];run.res=run.res||{};if(run.res[run.i])return;
+ const ok=q.options[i]===q.correct;run.res[run.i]={pick:q.options[i],ok};run.answered=true;
+ run.log=run.log||[];run.log.push({word:q.word,ok});run.score=scoreOf();hqSave();showMark(q,i,ok,false);}
+function showMark(q,i,ok,restored){
  const w=vocabData[run.u].find(x=>x.word===q.word);
  [...$h('hq-options').children].forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.correct)b.classList.add('correct');else if(j===i)b.classList.add('incorrect');if(q.options[j]===q.correct)b.textContent=b.textContent+' ✓';else if(j===i)b.textContent=b.textContent+' ✗';});
  const fb=$h('hq-feedback');fb.hidden=false;const wr=(q.whyWrong&&q.whyWrong[q.options[i]])||'',whyR=q.why||(w?w.word+' means “'+w.def+'”.':'');
- fb.innerHTML=ok?('<strong>Correct!</strong><br><b>'+escapeHTML(q.word)+'</b> is right: '+escapeHTML(whyR))
-  :('<strong>Not quite. The answer is '+escapeHTML(q.correct)+'.</strong><br><b>You picked '+escapeHTML(q.options[i])+'.</b> '+escapeHTML(wr)+'<br><b>'+escapeHTML(q.correct)+' is right:</b> '+escapeHTML(whyR));
- run.log=run.log||[];run.log.push({word:q.word,ok});hqSave();
- $h('hq-next').hidden=false;$h('hq-next').textContent=run.i+1>=run.qs.length?'See results':'Next →';$h('hq-next').focus();$h('hq-count').textContent='Question '+(run.i+1)+' of '+run.qs.length+' · Unit '+run.u+' · Set '+run.set+' · Score '+run.score;}
+ fb.innerHTML=(restored?'<p class="small muted">Already answered in this attempt. It is locked and counted once.</p>':'')+(ok?('<strong>Correct!</strong><br><b>'+escapeHTML(q.word)+'</b> is right: '+escapeHTML(whyR)):('<strong>Not quite. The answer is '+escapeHTML(q.correct)+'.</strong><br><b>You picked '+escapeHTML(q.options[i])+'.</b> '+escapeHTML(wr)+'<br><b>'+escapeHTML(q.correct)+' is right:</b> '+escapeHTML(whyR)));
+ $h('hq-next').hidden=false;$h('hq-next').textContent=run.i+1>=run.qs.length?'See results':'Next →';if(!restored)$h('hq-next').focus();
+ $h('hq-count').textContent='Question '+(run.i+1)+' of '+run.qs.length+' · Unit '+run.u+' · Set '+run.set+' · Score '+scoreOf();}
 function next(){if(!run||run.done||!run.answered)return;run.i++;if(run.i>=run.qs.length)return finish();render();hqSave();}
-function finish(){if(run.done)return;run.done=true;hqClear();const n=run.qs.length,xp=5+Math.round(run.score*.75);
+function finish(){if(run.done)return;run.done=true;run.score=scoreOf();hqClear();const n=run.qs.length,xp=Math.min(20,5+Math.round(run.score*.75));
  if(currentUser){currentUser.xp=(currentUser.xp||0)+xp;currentUser.gamesCompleted=(currentUser.gamesCompleted||0)+1;
   currentUser.history=[{id:'hq-'+Date.now(),label:'Assessment Unit '+run.u+' Set '+run.set,time:Date.now(),unit:run.u,score:run.score+' / '+n,xp,kind:'hardquiz',answers:[]}].concat(currentUser.history||[]).slice(0,200);
   try{for(const l of run.log||[]){const p=currentUser.progress[l.word];if(p){p.seen=true;if(l.ok){p.correct=(p.correct||0)+1;p.streak=(p.streak||0)+1;}else{p.wrong=(p.wrong||0)+1;p.streak=0;}}}}catch{}
@@ -1490,7 +1495,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-hq],#hq-set1,#hq-set2,#hq-next,#hq-again,#hq-open');if(!t)return;
  if(t.id==='hq-open'){if(!currentUser)return;$h('hq-unit').value=currentUnit;
   const saved=currentUser.hqResume;
-  if(hqValid(saved)){run={u:saved.u,set:saved.set,qs:saved.qs,i:saved.i,score:saved.score,log:saved.log||[],done:false,answered:false};
+  if(hqValid(saved)){run={id:saved.id||('hq-'+Date.now()),u:saved.u,set:saved.set,qs:saved.qs,i:saved.i,score:0,res:saved.res||{},log:saved.log||[],done:false,answered:false};
    $h('hq-pick').hidden=true;$h('hq-end').hidden=true;$h('hq-play').hidden=false;navigate('hardquiz');render();return;}
   showPick();navigate('hardquiz');return;}
  if(t.id==='hq-set1')return start(1);if(t.id==='hq-set2')return start(2);
