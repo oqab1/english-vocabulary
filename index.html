@@ -21,7 +21,7 @@ button:disabled { opacity:.6; cursor:default; }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid #c026d3; outline-offset:3px; }
 [role=button]:focus-visible { outline:3px solid #c026d3; outline-offset:3px; }
 button.primary { background:var(--blue); border-color:var(--blue); color:white; }
-button.primary:hover { background:#075985; }
+button.primary:hover { background:#195840; }
 button.success { background:#dcfce7; border-color:#16834b; color:#14532d; }
 input:not([type=checkbox]),select,textarea { display:block; width:100%; min-height:56px; padding:.75rem .9rem; border:1px solid #9bafc1; border-radius:12px; background:white; color:var(--ink); font-size:1.08rem; }
 label { display:block; font-size:1.05rem; font-weight:700; margin:.65rem 0 .35rem; }
@@ -39,7 +39,7 @@ nav button { font-size:.85rem; padding:.45rem .65rem; min-height:40px; backgroun
 nav button:hover { color:#102235; }
 .nav-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:.45rem .7rem; border:1px solid #537089; border-radius:11px; color:white; background:#20394f; font-size:.85rem; font-weight:700; text-decoration:none; }
 .nav-link:hover { background:#eaf2f9; color:#102235; border-color:var(--blue); }
-.hub-link { background:#075985; border-color:#38bdf8; }
+.hub-link { background:#1F6B4F; border-color:#1F6B4F; }
 #nav-user-info { white-space:nowrap; font-weight:700; }
 #main-header{flex-wrap:wrap}
 #main-header nav{flex-wrap:wrap;row-gap:6px;width:100%;max-width:100%;min-width:0}
@@ -97,14 +97,19 @@ form .primary { margin-top:22px; }
 .heading select { min-width:140px; }
 .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:20px 0; }
 .stats>div { padding:16px; border:1px solid var(--line); border-radius:15px; background:white; text-align:center; }
-.stats strong { display:block; font-size:1.6rem; color:#075985; }
+.stats strong { display:block; font-size:1.6rem; color:#102944; }
 .stats span { display:block; color:var(--muted); font-size:.85rem; }
 .goals { border-left:5px solid #0284c7; padding:16px 20px; }
 .goals p { margin:.3rem 0; }
-.activity-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:clamp(18px,2.5vw,28px); }
+.activity-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:clamp(12px,1.6vw,18px); align-items:stretch; }
 .activity { display:flex; flex-direction:column; margin:0; border-top:5px solid var(--tone); }
 .activity h2 { font-size:clamp(1.5rem,2.4vw,1.85rem); }
-.activity p { color:var(--muted); flex:1; font-size:clamp(1.08rem,1.6vw,1.25rem); line-height:1.65; }
+.activity p { color:var(--muted); flex:0 0 auto; font-size:clamp(1.08rem,1.6vw,1.25rem); line-height:1.65; margin-bottom:.6rem; }
+.activity-cards>article{display:flex;flex-direction:column}
+.activity button,.activity .primary{margin-top:auto}
+.activity-cards>article>p{flex:0 0 auto}
+.panel.activity{padding:clamp(14px,1.5vw,20px)}
+.activity-icon{margin-bottom:10px!important}
 .activity button { color:var(--tone); border-color:var(--tone); min-height:58px; font-size:1.08rem; }
 .activity-icon { display:block; font-size:2.6rem; margin-bottom:16px; }
 .green { --tone:#15803d; }.blue { --tone:#0369a1; }.purple { --tone:#7e22ce; }.amber { --tone:#b45309; }.rose { --tone:#be185d; }.teal { --tone:#0f766e; }
@@ -116,7 +121,7 @@ form .primary { margin-top:22px; }
 .pos { color:var(--muted); font-style:italic; }
 .definition { font-size:1.2rem; }
 .example { border-left:4px solid #0e9672; background:#f2f8f5; padding:14px; margin:16px 0; }
-.phrase { color:#075985; font-weight:700; }
+.phrase { color:#1F6B4F; font-weight:700; }
 .word-visual { background:linear-gradient(140deg,#e0f2fe,#dcfce7); min-height:190px; padding:18px 12px; border-radius:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; overflow:hidden; }
 .word-visual .symbol { display:block; width:100%; max-width:100%; font-size:clamp(3.2rem,4.5vw,4.2rem); letter-spacing:0; line-height:1.08; white-space:nowrap; }
 .word-visual p { margin:14px 0 0; width:100%; font-weight:700; font-size:1rem; line-height:1.35; overflow-wrap:anywhere; }
@@ -192,7 +197,7 @@ dialog h2 { margin-bottom:0; }
 .dashboard-lead{background:#eaf5fd;border-left:5px solid #0369a1}.saved-item{padding:14px 0;border-bottom:1px solid var(--line)}
 .version-note{text-align:center;font-size:.8rem;color:var(--muted);margin-top:30px}.activity p{font-size:1.04rem}.activity-icon{font-size:2rem}
 .ws-grid{min-width:540px;max-width:780px}.ws-grid.large{min-width:680px}.ws-cell{min-width:30px;min-height:30px;font-size:1rem}.ws-clue button{min-height:44px}
-.options button.selected{border:3px solid #0369a1;background:#e0f2fe}.audio-status{font-size:.86rem;color:#075985;min-height:1.4em}
+.options button.selected{border:3px solid #1F6B4F;background:#E8F0EA}.audio-status{font-size:.86rem;color:#5A6472;min-height:1.4em}
 .write-card textarea{min-height:130px}.write-rubric{font-size:.9rem;background:#f5f8fc;padding:12px;border-radius:10px}
 nav button,.nav-link{min-height:44px}#print-report{display:none}.match-card{min-height:100px}
 @media(max-width:850px){.ws-clues-panel{order:-1;max-height:260px;overflow:auto}.ws-layout{grid-template-columns:1fr}.ws-clue{padding:8px 0}}
@@ -228,12 +233,14 @@ main{max-width:1240px;padding:25px 24px 70px}.panel{background:#fffdf7e6;border-
 @media(prefers-reduced-motion:reduce){.bubble-board .match-card.matched,.game-clues li{animation:none!important}}
 
 /* Clear reading surfaces above softly lit glass. */
-.advanced-card{background:linear-gradient(130deg,#183e3b,#254e46)!important;color:#f6f3df!important;position:relative;overflow:hidden}.advanced-card h2,.advanced-card p{color:inherit!important}.advanced-card:after{content:'';position:absolute;width:140px;height:140px;right:-40px;top:-40px;border:1px solid #ffffff60;border-radius:50%;box-shadow:inset 5px 8px 20px #ffffff20;pointer-events:none}.advanced-card button{background:#ede7c9;color:#233f37;border-color:#ede7c9}.lab-hero{position:relative;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:24px;padding:55px 45px;margin:0 0 25px;border:1px solid #ffffff;border-radius:30px;background:radial-gradient(ellipse at 85% 15%,#dbe7da,transparent 55%),linear-gradient(120deg,#fbf8eced,#e4ede2aa);overflow:hidden;box-shadow:inset 0 1px 0 #fff,0 20px 50px #274f3f0a}.lab-hero h1{font:400 clamp(2.5rem,5.5vw,4.8rem)/1.05 Georgia,serif;letter-spacing:-.055em;max-width:600px}.lab-hero p{max-width:450px;line-height:1.8}.lab-orbit{position:relative;min-height:235px}.lab-orbit:before{content:'';position:absolute;inset:30px -100px;border:1px solid #7b998466;border-radius:50%;transform:rotate(-24deg)}.lab-orbit span{display:grid;place-items:center;position:absolute;width:132px;height:132px;border-radius:50%;border:1px solid #ffffffdd;background:radial-gradient(circle at 28% 22%,#fff8,#f7f9ed40 35%,#8fae8c30 70%,#fff9);box-shadow:inset 3px 4px 13px #fff,inset -6px -8px 22px #42694e20,0 15px 30px #234b3315;backdrop-filter:blur(6px);font:italic 1.5rem Georgia,serif;color:#315344;animation:lab-float 8s ease-in-out infinite}.lab-orbit span:nth-child(1){top:0;left:15%}.lab-orbit span:nth-child(2){top:105px;left:2%;width:105px;height:105px;animation-delay:-3s}.lab-orbit span:nth-child(3){top:90px;left:52%;width:155px;height:155px;animation-delay:-5s}.lab-controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.lab-controls select{width:auto;min-width:130px}.lab-controls p{flex-basis:100%;margin:0;color:var(--muted);font-size:.85rem}.lab-question{font:400 1.3rem/1.7 Georgia,serif}.lab-word-pair{display:flex;justify-content:center;gap:20px;align-items:center;font-size:1.4rem;color:#234e3f;padding:20px;background:#edf2e5;border-radius:18px;flex-wrap:wrap}.lab-word-pair span{font-style:italic;color:#647467;font-size:1rem}#lab-form label,#lab-revision-wrap label{display:block;margin:20px 0 8px}#lab-form textarea,#lab-revision-wrap textarea{width:100%;min-height:130px;resize:vertical;font:inherit;line-height:1.6;padding:15px;border:1px solid #9caf9e;border-radius:14px;background:#fffef9;color:#223d33}#lab-form button{margin-top:20px}#lab-feedback{margin-top:24px;line-height:1.8}#lab-feedback blockquote{padding:15px;border-left:3px solid #7e9270;background:#f4f3e7;margin:15px 0}#lab-drafts{display:flex;gap:10px;flex-wrap:wrap}#lab-report details{padding:18px 0;border-bottom:1px solid #d7dfd2}#lab-report p{white-space:pre-wrap;overflow-wrap:anywhere}.saved-item button{min-height:44px}.lab-hero .eyebrow{color:#476656}
+.advanced-card{background:linear-gradient(130deg,#173F31,#1F6B4F)!important;color:#f6f3df!important;position:relative;overflow:hidden}.advanced-card h2,.advanced-card p{color:inherit!important}.advanced-card:after{content:'';position:absolute;width:140px;height:140px;right:-40px;top:-40px;border:1px solid #ffffff60;border-radius:50%;box-shadow:inset 5px 8px 20px #ffffff20;pointer-events:none}.advanced-card button{background:#ede7c9;color:#102944;border-color:#ede7c9}.lab-hero{position:relative;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:24px;padding:55px 45px;margin:0 0 25px;border:1px solid #ffffff;border-radius:30px;background:radial-gradient(ellipse at 85% 15%,#dbe7da,transparent 55%),linear-gradient(120deg,#fbf8eced,#e4ede2aa);overflow:hidden;box-shadow:inset 0 1px 0 #fff,0 20px 50px #274f3f0a}.lab-hero h1{font:400 clamp(2.5rem,5.5vw,4.8rem)/1.05 Georgia,serif;letter-spacing:-.055em;max-width:600px}.lab-hero p{max-width:450px;line-height:1.8}.lab-orbit{position:relative;min-height:235px}.lab-orbit:before{content:'';position:absolute;inset:30px -100px;border:1px solid #7b998466;border-radius:50%;transform:rotate(-24deg)}.lab-orbit span{display:grid;place-items:center;position:absolute;width:132px;height:132px;border-radius:50%;border:1px solid #ffffffdd;background:radial-gradient(circle at 28% 22%,#fff8,#f7f9ed40 35%,#8fae8c30 70%,#fff9);box-shadow:inset 3px 4px 13px #fff,inset -6px -8px 22px #42694e20,0 15px 30px #234b3315;backdrop-filter:blur(6px);font:italic 1.5rem Georgia,serif;color:#315344;animation:lab-float 8s ease-in-out infinite}.lab-orbit span:nth-child(1){top:0;left:15%}.lab-orbit span:nth-child(2){top:105px;left:2%;width:105px;height:105px;animation-delay:-3s}.lab-orbit span:nth-child(3){top:90px;left:52%;width:155px;height:155px;animation-delay:-5s}.lab-controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.lab-controls select{width:auto;min-width:130px}.lab-controls p{flex-basis:100%;margin:0;color:var(--muted);font-size:.85rem}.lab-question{font:400 1.3rem/1.7 Georgia,serif}.lab-word-pair{display:flex;justify-content:center;gap:20px;align-items:center;font-size:1.4rem;color:#234e3f;padding:20px;background:#edf2e5;border-radius:18px;flex-wrap:wrap}.lab-word-pair span{font-style:italic;color:#647467;font-size:1rem}#lab-form label,#lab-revision-wrap label{display:block;margin:20px 0 8px}#lab-form textarea,#lab-revision-wrap textarea{width:100%;min-height:130px;resize:vertical;font:inherit;line-height:1.6;padding:15px;border:1px solid #9caf9e;border-radius:14px;background:#fffef9;color:#223d33}#lab-form button{margin-top:20px}#lab-feedback{margin-top:24px;line-height:1.8}#lab-feedback blockquote{padding:15px;border-left:3px solid #7e9270;background:#f4f3e7;margin:15px 0}#lab-drafts{display:flex;gap:10px;flex-wrap:wrap}#lab-report details{padding:18px 0;border-bottom:1px solid #d7dfd2}#lab-report p{white-space:pre-wrap;overflow-wrap:anywhere}.saved-item button{min-height:44px}.lab-hero .eyebrow{color:#476656}
 @keyframes lab-float{50%{transform:translateY(-12px)}}
 @media(max-width:650px){.lab-hero{padding:30px 22px;grid-template-columns:1fr}.lab-orbit{min-height:180px;max-width:340px;width:100%;margin:auto}.lab-orbit span{width:105px;height:105px}.lab-orbit span:nth-child(2){top:75px;width:90px;height:90px}.lab-orbit span:nth-child(3){top:40px;width:125px;height:125px}.lab-question{font-size:1.15rem}.game-stage .heading{align-items:flex-start;gap:14px;flex-wrap:wrap}.game-stage .heading button{white-space:normal}.game-actions button{min-height:48px}.panel{min-width:0}.game-clues li,.surgeon-sentence{overflow-wrap:anywhere}#lab-answer{font-size:16px}.lab-controls select{flex:1}}
 @media(prefers-reduced-motion:reduce){.lab-orbit span{animation:none}}
 
-.visit-counter { font-size:.78rem; font-weight:700; color:#526477; background:#eef4ff; border:1px solid var(--line); border-radius:999px; padding:3px 10px; white-space:nowrap; }
+.visit-counter { font-size:.78rem; font-weight:700; color:#526477; background:#E8F0EA; border:1px solid var(--line); border-radius:999px; padding:3px 10px; white-space:nowrap; }
+/* the visits chip stays out of sight by his decision; the counter itself keeps running */
+#visit-counter,.visit-counter{display:none!important}
 #main-header .teacher-chip{order:2;display:inline-flex;align-items:center;gap:.35rem;font:inherit;font-size:.85rem;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:2rem;padding:.25rem .7rem;cursor:pointer}
 #main-header .teacher-chip:hover,#main-header .teacher-chip:focus-visible{background:rgba(255,255,255,.16)}
 </style>
@@ -324,13 +331,15 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
       <div class="panel quiz-games-entry"><p class="eyebrow">Quiz games</p><h2>Play this unit as a quiz game</h2><p>Team Game, Word&ndash;Meaning Match, Word Search and Context Clues. Every question comes with an explanation under the answer.</p><button class="primary" data-action="games">Open quiz games</button></div><div class="panel dashboard-lead"><h2 id="today-title">Your next step</h2><p id="today-detail"></p><button class="primary" data-action="today-review" id="today-button">Start today’s review</button></div><div class="stats"><div><strong id="dash-xp">0</strong><span>Participation XP</span></div><div><strong id="dash-mastered">0 / 20</strong><span>Words mastered</span></div><div><strong id="dash-current-unit-badge">Unit 1</strong><span>Target unit</span></div><div><strong id="dash-games-won">0</strong><span>Practice completed</span></div><div><strong id="dash-personal-visits">—</strong><span>My visits</span></div></div>
       <div class="panel goals"><strong>Unit goals</strong><p>Explain each word • Use it in a new sentence • Recognize valid word relationships</p><small>Secure: three consecutive correct answers across two skills and two attempts. Mastered: this evidence plus a successful review at least 24 hours after the first correct answer in the sequence.</small></div>
       <details class="panel"><summary>Unfinished activities <span id="saved-count"></span></summary><div id="saved-list"></div></details><div id="resume-box" class="notice" hidden><span id="resume-label"></span><button data-action="resume">Continue saved practice</button></div>
-      <div class="activity-cards"><article class="panel activity green"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.7 2.5c-.7.3-.9.8-.9 1.5"/><path d="M12.2 16.6h.01"/></svg></span><h2>Assessment (Set 1 and Set 2)</h2><p>20 multiple-choice questions per set, with context sentences and close answers.</p><button id="hq-open" type="button">Start an assessment</button></article>
+      <div class="activity-cards">
         <article class="panel activity green"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H12v17H6.6A2.6 2.6 0 0 1 4 17.4z"/><path d="M20 5.6A2.6 2.6 0 0 0 17.4 3H12v17h5.4A2.6 2.6 0 0 0 20 17.4z"/></svg></span><h2>1. Study</h2><p>Explore meanings, examples, visuals, common phrases, and usage notes.</p><button data-action="study">Study</button></article>
         <article class="panel activity blue"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="6.6" width="12" height="14" rx="2.2"/><path d="M7.6 3.4h9.2a2.6 2.6 0 0 1 2.6 2.6v10.4"/></svg></span><h2>2. Flashcards</h2><p>Recall each meaning, flip to check, and mark words for another review.</p><button data-action="flashcards">Flashcards</button></article>
         <article class="panel activity purple"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><h2>3. Practice</h2><p>Word–Meaning Match, clue-based Word Search, and Context Clues.</p><button data-action="games">Open practice</button></article>
         <article class="panel activity amber"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.6" width="14" height="15.8" rx="2.2"/><path d="M9 3.4h6v3H9z"/><path d="M8.9 12.6l2.1 2.1 4.2-4.2"/></svg></span><h2>4. Assessment</h2><p>Practice with immediate feedback, or assess yourself with feedback after submission.</p><button data-action="quiz-menu">Choose a quiz</button></article>
         <article class="panel activity rose"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.7-6.1"/><path d="M20.2 4.2V9h-4.8"/></svg></span><h2>Review My Words</h2><p id="review-description">Revisit mistakes, flagged flashcards, and words due for practice.</p><button data-action="review">Start review</button></article>
         <article class="panel activity teal"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.2h16"/><path d="M6.6 15.6l3.9-4.4 3 2.5 4.6-5.6"/></svg></span><h2>Progress</h2><p>See word mastery, previous results, and download a report to share.</p><button data-action="progress">View progress</button></article><article class="panel activity blue"><h2>Writing</h2><p>Write original sentences with context clues and print them for teacher feedback.</p><button data-action="writing">Write sentences</button></article>
+        
+      <article class="panel activity green"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.7 2.5c-.7.3-.9.8-.9 1.5"/><path d="M12.2 16.6h.01"/></svg></span><h2>Assessment (Set 1 and Set 2)</h2><p>20 multiple-choice questions per set, with context sentences and close answers.</p><button id="hq-open" type="button">Start an assessment</button></article>
       </div>
     </section>
     <section id="view-study-deeply" class="view" hidden><div class="heading"><p class="eyebrow" id="study-active-unit-text"></p><h1>Study</h1><p>Notice the meaning, the common phrase, and the example before you practice.</p><label for="study-search">Find a word in this unit</label><input type="search" id="study-search" placeholder="Type a word or part of its meaning"></div><label for="study-group">Study group</label><select id="study-group"><option value="0">Words 1–5</option><option value="1">Words 6–10</option><option value="2">Words 11–15</option><option value="3">Words 16–20</option><option value="all">All 20 words</option></select><p id="study-group-count" role="status"></p><div id="study-list-container"></div><button id="study-finish" class="primary full" data-action="study-finish">Finish study session</button></section>
@@ -1412,7 +1421,7 @@ html[data-theme=dark] .lab-word-pair span{color:#a9b8c6}
 html[data-theme=dark] .lab-controls p{color:#a9b8c6}
 html[data-theme=dark] .challenge-tab{background:#172736;border-color:#47627a;color:var(--ink)}
 html[data-theme=dark] .activity-icon{background:#1d3042!important}
-html[data-theme=dark] .advanced-card{background:linear-gradient(130deg,#183e3b,#254e46)!important}
+html[data-theme=dark] .advanced-card{background:linear-gradient(130deg,#173F31,#1F6B4F)!important}
 html[data-theme=dark] .dash-hero{border-color:#2f6a5c}
 html[data-theme=dark] .skip-link{background:#172736}
 html[data-theme=dark] .match-grid.bubble-board{background:#12202d}
@@ -1556,7 +1565,7 @@ document.addEventListener('click',e=>{
  #fc-retry{display:none;width:100%;margin-top:10px;font-size:1.1rem;min-height:56px}
  #fc-cheer{font-size:1.15rem;font-weight:700;min-height:1.6em;text-align:center}
  #fc-hint{font-size:.98rem;color:#5b6b82;text-align:center;min-height:1.4em}
- #fc-say{background:#eef4ff;color:#1d3f8a;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.9rem}
+ #fc-say{background:#E8F0EA;color:#1d3f8a;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.9rem}
  `;document.head.appendChild(st);
  // ---- layout additions (once) ----
  const view=$f('view-flashcards');
@@ -1702,14 +1711,14 @@ document.addEventListener('click',e=>{
 <style id="oq-reskin">
 /* ===== Oqab palette reskin: colors, type and surfaces only (sampled from the games dashboard) ===== */
 :root{
-  --oq-navy:#0b2545; --oq-navy-2:#123566; --oq-teal:#1a9fb7; --oq-teal-band:#14808f;
-  --oq-red:#f5513e; --oq-red-deep:#d83b28; --oq-blue:#1a6fbf; --oq-yellow:#ffc800;
-  --oq-gold:#fbb040; --oq-green:#2fb36a; --oq-purple:#7c3fc4; --oq-pink:#ee3a72;
+  --oq-navy:#0b2545; --oq-navy-2:#123566; --oq-teal:#1a9fb7; --oq-teal-band:#1F6B4F;
+  --oq-red:#f5513e; --oq-red-deep:#d83b28; --oq-blue:#1F6B4F; --oq-yellow:#D9A441;
+  --oq-gold:#fbb040; --oq-green:#1F6B4F; --oq-purple:#7c3fc4; --oq-pink:#ee3a72;
   --oq-dark:#3d3d3d; --oq-paper:#f6f2ea; --oq-dot:#e7dfd0; --oq-card:#fffdf7;
   --oq-ink:#2b2b2b; --oq-muted:#5c5449; --oq-line:#e0d6c4;
   --oq-shadow:0 2px 5px rgba(0,0,0,.25); --oq-radius:.5rem;
   /* remap the app's own tokens so everything downstream follows */
-  --ink:#2b2b2b; --muted:#5c6570; --blue:#1a6fbf; --line:#d9dee3; --paper:#f4f4f4; --radius:.5rem;
+  --ink:#2b2b2b; --muted:#5c6570; --blue:#1F6B4F; --line:#d9dee3; --paper:#f4f4f4; --radius:.5rem;
 }
 html[data-theme=dark]{
   --oq-paper:#1b1d2a; --oq-dot:#242738; --oq-card:#262a3d; --oq-ink:#eeeeee; --oq-muted:#aab3c4;
@@ -1725,10 +1734,10 @@ a,summary{color:var(--oq-blue)}
 /* header */
 #main-header{background:var(--oq-navy) radial-gradient(circle at 10px 10px,rgba(255,255,255,.16) 3px,transparent 4px) 0 0/34px 34px!important;color:#fff;border-bottom:0;box-shadow:0 2px 6px rgba(0,0,0,.3);backdrop-filter:none}
 #main-header .brand strong{color:#fff}
-#main-header .brand small{color:#cfe0f7}
+#main-header .brand small{color:#FAF7EF}
 #main-header nav button,#main-header #theme-toggle{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:.4rem}
 #main-header nav button:hover,#main-header #theme-toggle:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.38);color:#fff}
-#nav-user-info,#main-header .contact-button{color:#cfe0f7}
+#nav-user-info,#main-header .contact-button{color:#FAF7EF}
 #main-header .contact-button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
 #save-strip{background:#e7f4f7;color:#0f5563}
 #save-strip.warning{background:#fff0d6;color:#6b4a00}
@@ -1773,7 +1782,7 @@ html[data-theme=dark] .game-badge{background:#1d3a46;color:#9fe0ee}
 .stats strong{color:var(--oq-navy)}
 html[data-theme=dark] .stats strong{color:#fff}
 .unit-tile[aria-current=true]{background:var(--oq-teal-band);border-color:var(--oq-teal-band);color:#fff}
-.unit-tile[aria-current=true] small{color:#dff6fa}
+.unit-tile[aria-current=true] small{color:#FAF7EF}
 html[data-theme=dark] .unit-tile[aria-current=true]{background:var(--oq-teal-band);border-color:#3fc4d8;color:#fff}
 
 /* tables */
@@ -1818,7 +1827,7 @@ html[data-theme=dark] #teacher-overlay .card{background:#262a3d;border-color:#3a
 html[data-theme=dark] #teacher-overlay .card b{color:#fff}
 </style>
 <style id="oq-hub-link">
-#main-header nav a.hub-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;
+#main-header nav a.hub-link,#main-header nav a.hub-link span{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#FAF7EF!important;
   background:transparent;border:1px solid transparent;border-radius:.4rem;padding:.35rem .5rem;
   font:inherit;font-size:.8rem;line-height:1.2;min-height:0}
 #main-header nav a.hub-link:hover{background:rgba(255,255,255,.16);color:#fff}
@@ -1846,7 +1855,7 @@ html[data-theme=dark] </style>
 <style id="oq-inner-palette">
 /* Inner screens: same palette as the entry screen and the games dashboard. */
 :root{--oq-tint:#eef7f9;--oq-note:#fff7dd;--oq-note-ink:#4a3a00;--oq-ok:#1f7a4a;--oq-ok-bg:#e8f8ee;--oq-ok-ink:#14532d;--oq-bad:#c0392b;--oq-bad-bg:#fdecea;--oq-bad-ink:#8a1f18}
-html[data-theme=dark]{--oq-tint:#202b3d;--oq-note:#33291a;--oq-note-ink:#ffe9b0;--oq-ok:#2fb36a;--oq-ok-bg:#1d3b2a;--oq-ok-ink:#c9f7da;--oq-bad:#f5513e;--oq-bad-bg:#3a1f22;--oq-bad-ink:#ffd0cb}
+html[data-theme=dark]{--oq-tint:#202b3d;--oq-note:#33291a;--oq-note-ink:#ffe9b0;--oq-ok:#1F6B4F;--oq-ok-bg:#1d3b2a;--oq-ok-ink:#c9f7da;--oq-bad:#f5513e;--oq-bad-bg:#3a1f22;--oq-bad-ink:#ffd0cb}
 body::before{background-image:none!important}
 .dash-hero{background:var(--oq-navy) radial-gradient(circle at 10px 10px,rgba(255,255,255,.16) 3px,transparent 4px) 0 0/34px 34px!important;color:#fff}
 .dash-hero h2,.dash-hero p,.dash-hero .eyebrow{color:inherit}
@@ -2079,7 +2088,7 @@ html[data-theme=dark] #t-body tr.has-progress td{background:rgba(63,178,143,.16)
   a.href='https://oqab1.github.io/oqab-games/make-your-own-quiz.html';
   a.textContent='Make your own quiz';
   a.setAttribute('aria-label','Make your own quiz on Oqab Practice');
-  a.style.cssText='display:inline-flex;align-items:center;padding:.4rem .75rem;border-radius:2rem;background:#1a6fbf;color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap';
+  a.style.cssText='display:inline-flex;align-items:center;padding:.4rem .75rem;border-radius:2rem;background:#1F6B4F;color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap';
   nav.appendChild(a);
 }catch(e){}})();
 </script>
@@ -2298,17 +2307,14 @@ function decorateTiles(){
 function addDashUI(){
   var dash=document.getElementById('view-student-dash');
   if(!dash)return;
-  if(!document.getElementById('dash-cert-strip')){
-    var d=el('div','panel cert-strip');d.id='dash-cert-strip';
-    d.innerHTML='<div><strong id="dash-cert-title">Unit '+currentUnit+' certificate</strong><p id="dash-cert-text"></p></div><button data-action="certificates">Certificates</button>';
-    var anchor=dash.querySelector('.course-panel')||dash.querySelector('.learning-guide')||dash.querySelector('.activity-cards');
-    if(anchor)anchor.insertAdjacentElement('beforebegin',d);else dash.appendChild(d);
-  }
+  /* one certificates section: the unit status lives inside the card below */
   var cards=dash.querySelector('.activity-cards');
   if(cards&&!document.getElementById('dash-cert-card')){
     var c=el('article','panel activity gold');c.id='dash-cert-card';
     c.innerHTML='<span class="activity-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.4" r="5.6"/><path d="M8.6 14.2L7.2 21l4.8-2.6L16.8 21l-1.4-6.8"/></svg></span>'+
-      '<h2>Certificates</h2><p>Earn a certificate from Mr Ahmed Oqab for every unit you finish.</p><button data-action="certificates">Open certificates</button>';
+      '<h2>Certificates</h2><p>Earn a certificate from Mr Ahmed Oqab for every unit you finish.</p>'+
+      '<p class="cert-unit"><strong id="dash-cert-title">Unit '+currentUnit+' certificate</strong><br><span id="dash-cert-text"></span></p>'+
+      '<button data-action="certificates">Open certificates</button>';
     cards.appendChild(c);
   }
 }
@@ -2608,7 +2614,7 @@ try{
 
 
 <script>(function(){var c="html body #main-header{flex-wrap:wrap!important;row-gap:4px;column-gap:8px}html body #main-header nav{flex:1 1 auto!important;flex-wrap:wrap!important;gap:4px!important;overflow:visible!important}html body #main-header nav>*{flex:0 0 auto!important;min-width:auto!important;max-width:100%!important;white-space:nowrap}html body #main-header .brand{min-width:0}@media (max-width:640px){html body #main-header{padding:6px 8px!important;gap:4px}html body #main-header .brand{flex:1 1 100%!important}html body #main-header nav{width:100%!important;max-width:100%!important}html body #main-header nav button,html body #main-header nav a{min-height:34px!important;padding:3px 6px!important;font-size:.7rem!important}html body #main-header #visit-counter{min-height:30px!important;padding:1px 6px!important;font-size:.66rem!important}}";function add(){var s=document.getElementById("oq-header-fit");if(!s){s=document.createElement("style");s.id="oq-header-fit";}document.head.appendChild(s);s.textContent=c;}add();[50,200,600,1500,3000,5000].forEach(function(t){setTimeout(add,t)});})();</script>
-<style id="oq-quiz-games-style">.panel.quiz-games-entry{background:#0b2545!important;border:0!important;border-radius:20px;margin:18px 0 22px;padding:22px 24px;box-shadow:0 10px 26px #0b25452e}.panel.quiz-games-entry .eyebrow{color:#ffd47a!important;margin-bottom:.35rem}.panel.quiz-games-entry h2{color:#fff!important;margin:0 0 .35rem;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.15}.panel.quiz-games-entry p{color:#dfe8f4!important;margin:0 0 14px;max-width:56ch}.panel.quiz-games-entry button{background:#ffd47a!important;color:#0b2545!important;border:0;font-weight:800;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:1rem}.panel.quiz-games-entry button:hover{background:#ffe2a3!important}#view-games-hub .arcade-lead{background:#0b2545!important;color:#f6efe0;border-radius:20px;padding:22px 24px;margin:0 0 22px;align-items:flex-end}#view-games-hub .arcade-lead .eyebrow{color:#ffd47a!important;margin-bottom:.2rem}#view-games-hub .arcade-lead h1{color:#fff!important;margin:0;font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.02}#view-games-hub .arcade-lead .hub-sub{color:#dfe8f4!important;margin:.4rem 0 0;max-width:56ch;font-size:1rem}#view-games-hub .arcade-lead label{color:#dfe8f4!important;font-weight:700}</style><style id="oq-dialog-contrast">html[data-theme=dark] #oq-tg .tg-card{background:#fffdf7!important;color:#2b2b2b!important}html[data-theme=dark] #oq-tg .tg-card h3{color:#0b2545!important}html[data-theme=dark] #oq-tg .tg-card p{color:#5b6b7d!important}html[data-theme=dark] #oq-tg .tg-row label{color:#12395c!important}html[data-theme=dark] #oq-tg .tg-row select{background:#fff!important;color:#2b2b2b!important}</style>
+<style id="oq-quiz-games-style">.panel.quiz-games-entry{background:#0b2545!important;border:0!important;border-radius:20px;margin:18px 0 22px;padding:22px 24px;box-shadow:0 10px 26px #0b25452e}.panel.quiz-games-entry .eyebrow{color:#D9A441!important;margin-bottom:.35rem}.panel.quiz-games-entry h2{color:#fff!important;margin:0 0 .35rem;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.15}.panel.quiz-games-entry p{color:#FAF7EF!important;margin:0 0 14px;max-width:56ch}.panel.quiz-games-entry button{background:#D9A441!important;color:#0b2545!important;border:0;font-weight:800;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:1rem}.panel.quiz-games-entry button:hover{background:#ffe2a3!important}#view-games-hub .arcade-lead{background:#0b2545!important;color:#f6efe0;border-radius:20px;padding:22px 24px;margin:0 0 22px;align-items:flex-end}#view-games-hub .arcade-lead .eyebrow{color:#D9A441!important;margin-bottom:.2rem}#view-games-hub .arcade-lead h1{color:#fff!important;margin:0;font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.02}#view-games-hub .arcade-lead .hub-sub{color:#FAF7EF!important;margin:.4rem 0 0;max-width:56ch;font-size:1rem}#view-games-hub .arcade-lead label{color:#FAF7EF!important;font-weight:700}</style><style id="oq-dialog-contrast">html[data-theme=dark] #oq-tg .tg-card{background:#fffdf7!important;color:#2b2b2b!important}html[data-theme=dark] #oq-tg .tg-card h3{color:#0b2545!important}html[data-theme=dark] #oq-tg .tg-card p{color:#5b6b7d!important}html[data-theme=dark] #oq-tg .tg-row label{color:#12395c!important}html[data-theme=dark] #oq-tg .tg-row select{background:#fff!important;color:#2b2b2b!important}</style>
 <script id="oq-open-direct">
 /* The app opens on the unit chooser. No class, no S number, no PIN: the account
    lives in the site header and the vocabulary section syncs to it. */
@@ -2750,6 +2756,77 @@ try{
     sync();
   };
   sync();
+})();
+</script>
+
+<style id="oq-palette">
+/* one palette with the rest of the site; the app keeps its own token names */
+:root{
+  --paper:#FAF7EF;--card:#FFFDF8;--line:#E5E1D8;--ink:#24364B;--muted:#5a6472;
+  --oq-navy:#102944;--oq-navy-2:#102944;--oq-paper:#FAF7EF;--oq-card:#FFFDF8;
+  --oq-line:#E5E1D8;--oq-ink:#24364B;--oq-muted:#5a6472;--oq-green:#1F6B4F;
+}
+/* one green button style for primary actions, wherever the button sits */
+button.primary,.primary,.panel .primary,.quiz-games-entry .primary,.dashboard-lead .primary,.quiz-games-entry button.primary,.dashboard-lead button.primary{background:#1F6B4F!important;color:#fff!important;border-color:#1F6B4F!important}
+button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .primary:hover{background:#195840!important}
+/* the activity cards' own buttons carried the app's old blue; palette green instead */
+.panel button[class=""],.panel button:not([class]),.dashboard-lead button[class=""],.view button[class=""]{background:#1F6B4F!important;color:#fff!important;border-color:#1F6B4F!important}
+.panel button[class=""]:hover,.panel button:not([class]):hover,.dashboard-lead button[class=""]:hover,.view button[class=""]:hover{background:#195840!important}
+/* calm cards: the card title is a navy heading on the card, not a coloured block
+   that only covers part of the card and stretches to a neighbour's height */
+.panel > h1:first-child,.panel > h2:first-child,.panel > h1:first-of-type,.panel > h2:first-of-type{background:none!important;color:#102944!important;margin:0 0 .7rem!important;padding:0!important;border-radius:0!important;min-height:0!important;height:auto!important;align-self:start}
+/* the two cards that are deliberately dark keep their own treatment */
+.panel.quiz-games-entry > h2{background:none!important;color:#fff!important;margin:0 0 .35rem!important;padding:0!important}
+.panel.activity.advanced-card{background:linear-gradient(130deg,#173F31,#1F6B4F)!important;color:#f6f3df!important}
+.panel.activity.advanced-card h2,.panel.activity.advanced-card p{color:#f6f3df!important;background:none!important}
+.panel.activity.advanced-card .game-badge{background:#ede7c9!important;color:#102944!important}
+/* small print and the locked state, measured to stay above 4.5:1 */
+.cert-tile-tag.locked{color:#5A6472!important}
+.eyebrow{color:#1F6B4F!important}
+/* card titles line up left, like every other card in the grid */
+.panel.activity > h1,.panel.activity > h2,.panel.activity .panel-head h2{text-align:left!important}
+</style>
+
+<script>
+/* keep each activity card's heading on the same left edge as its body text:
+   the cards use different insets, so copy the body paragraph's own margin */
+(function(){
+  function align(){
+    document.querySelectorAll('.panel.activity').forEach(function(c){
+      var h=c.querySelector(':scope > h1, :scope > h2'), p=c.querySelector(':scope > p');
+      if(!h||!p) return;
+      var cs=getComputedStyle(p);
+      h.style.setProperty('margin-left',cs.marginLeft,'important');
+      h.style.setProperty('margin-right',cs.marginRight,'important');
+    });
+  }
+  align();
+  addEventListener('load',align);
+  addEventListener('resize',align);
+  [600,1400,2600].forEach(function(ms){setTimeout(align,ms);});
+})();
+</script>
+
+<script id="oq-path-order">
+/* the learning path runs Learn -> Recall -> Apply -> Check, so the assessment
+   sits last instead of leading the row */
+(function(){
+  function fix(){
+    var g=document.querySelector('.activity-cards');
+    if(!g) return;
+    var a=Array.prototype.filter.call(g.children,function(c){
+      return c.tagName==='ARTICLE' && /^Assessment \(Set/.test(((c.querySelector('h2')||{}).textContent||''));
+    })[0];
+    var cum=Array.prototype.filter.call(g.children,function(c){
+      return c.tagName==='ARTICLE' && /Cumulative/i.test(((c.querySelector('h2')||{}).textContent||''));
+    })[0];
+    if(!a) return;
+    if(cum && cum!==a && a.compareDocumentPosition(cum) & Node.DOCUMENT_POSITION_FOLLOWING) g.insertBefore(a,cum);
+    else if(g.lastElementChild!==a) g.appendChild(a);
+  }
+  fix();
+  addEventListener('load',fix);
+  [400,1200,2400].forEach(function(ms){setTimeout(fix,ms)});
 })();
 </script>
 </body>
