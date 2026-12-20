@@ -2,7 +2,7 @@
 (function(){
   if (window.__oqSetGame) return; window.__oqSetGame = 1;
 
-  var GAMES_URL = 'https://oqab1.github.io/oqab-games/';
+  var GAMES_URL = '/oqab-games/';
   var ITEMS = window.OQ_SET_ITEMS || {};
 
   var css = document.createElement('style');

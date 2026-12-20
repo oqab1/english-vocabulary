@@ -4,7 +4,7 @@
 (function(){
   if (window.__oqTeamGame) return; window.__oqTeamGame = 1;
 
-  var ENGINE = window.OQ_ENGINE_URL || 'https://oqab1.github.io/oqab-games/';
+  var ENGINE = window.OQ_ENGINE_URL || '/oqab-games/';
   var ITEMS  = window.OQ_TEAM_ITEMS || {};
   var UNITS  = 15, SETS = 2;
 
