@@ -36,6 +36,22 @@
   root.setAttribute('aria-label','Practice game');
   document.body.appendChild(root);
 
+  /* One shared live launcher for the whole site, loaded on demand. */
+  function withLive(cb){
+    if (window.OQLiveModes) { cb(window.OQLiveModes); return; }
+    var el = document.getElementById('oq-live-modes-js');
+    var called = false;
+    function ready(){ if (called) return; called = true; cb(window.OQLiveModes || null); }
+    if (el) { el.addEventListener('load', ready); setTimeout(ready, 2500); return; }
+    el = document.createElement('script');
+    el.id = 'oq-live-modes-js';
+    el.src = '/shared/live-modes.js?v=v1.31';
+    el.addEventListener('load', ready);
+    el.addEventListener('error', ready);
+    document.head.appendChild(el);
+    setTimeout(ready, 2500);
+  }
+
   function close(){
     root.className = '';
     root.innerHTML = '';
@@ -65,7 +81,7 @@
     var wrap = document.createElement('div'); wrap.className = 'tg-pick';
     var card = document.createElement('div'); card.className = 'tg-card';
     var h = document.createElement('h3'); h.textContent = 'Practice';
-    var p = document.createElement('p'); p.textContent = 'Pick the unit and set. Then choose Solo or Team.';
+    var p = document.createElement('p'); p.textContent = 'Pick the unit and set. Continue for Solo or Team, or open a Live Quiz.';
     var row = document.createElement('div'); row.className = 'tg-row';
     function sel(id, n, label, val){
       var l = document.createElement('label'); l.textContent = label;
@@ -86,7 +102,35 @@
       var s = parseInt(document.getElementById('oq-tg-set').value, 10) || 1;
       open(u, s);
     });
-    acts.appendChild(cancel); acts.appendChild(go);
+    /* Live: the same unit and set, in a room every student joins on their own
+       phone. The questions go to the one shared live launcher, so the rules
+       are not copied here. */
+    var live = document.createElement('button'); live.type = 'button'; live.className = 'go';
+    live.id = 'oq-tg-live'; live.textContent = 'Live Quiz';
+    live.style.background = '#1c7d49';
+    live.addEventListener('click', function(){
+      var u = parseInt(document.getElementById('oq-tg-unit').value, 10) || 1;
+      var s = parseInt(document.getElementById('oq-tg-set').value, 10) || 1;
+      var game = setFor(u, s);
+      if (!game){ return; }
+      live.disabled = true; live.textContent = 'Opening\u2026';
+      withLive(function (L) {
+        if (!L) { fail('The live quiz could not load. Check the connection and try again.'); return; }
+        var r = L.host({ id: 'oq-tg-' + u + '-' + s, title: game.title + ' \u00b7 Vocabulary', questions: game.qs });
+        if (!r.ok) {
+          fail(r.why === 'storage'
+            ? 'This browser would not keep the room handoff, so the room was not opened. Allow site storage, then try again.'
+            : 'This set has no questions the live room can use, so it was not opened.');
+        }
+      });
+    });
+    function fail(text){
+      live.disabled = false; live.textContent = 'Live Quiz';
+      var m = document.getElementById('oq-tg-say');
+      if (!m) { m = document.createElement('p'); m.id = 'oq-tg-say'; m.style.cssText = 'color:#a63512;font-weight:700;margin:0 0 10px'; card.insertBefore(m, acts); }
+      m.textContent = text;
+    }
+    acts.appendChild(cancel); acts.appendChild(go); acts.appendChild(live);
     card.appendChild(h); card.appendChild(p); card.appendChild(row); card.appendChild(acts);
     wrap.appendChild(card); root.appendChild(wrap);
     root.className = 'on ready';
