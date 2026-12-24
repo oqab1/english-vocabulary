@@ -2664,6 +2664,16 @@ try{
   function boot(){
     try{
       if(currentUser){ if(currentView!=='student-dash') navigate('student-dash'); return; }
+      /* The site account answers about two seconds after load, and this page used
+         to decide who the learner was before that answer arrived: it built a
+         guest profile called "Learner", and the account-follow script below then
+         reloaded the page because the account scope had changed - and the next
+         load made the same early guess, so it reloaded again, for ever. Wait for
+         the account, then decide once. A slow or failed account must never freeze
+         the app, so the wait has a deadline. */
+      var started=false;
+      var start=function(){
+      if(started)return; started=true;
       var KEY='ov5_user_local', saved=null;
       try{ saved=readJSON(KEY,null); }catch(e){}
       var name='Learner';
@@ -2680,6 +2690,12 @@ try{
       currentUnit=currentUser.unit;
       try{ rawWrite('ov5_active_profile',JSON.stringify({key:KEY})); }catch(e){}
       navigate('student-dash');
+      };
+      var go=function(){ try{ start(); }catch(e){ try{ console.error('oq-open-direct',e); }catch(_){} } };
+      if(window.OQAccount&&OQAccount.ready){
+        try{ OQAccount.ready().then(go,go); }catch(e){ go(); }
+        setTimeout(go,8000);
+      } else { go(); }
     }catch(e){ try{ console.error('oq-open-direct',e); }catch(_){} }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
@@ -2699,6 +2715,12 @@ try{
     if(prev===null){ try{ localStorage.setItem('oq_vocab_acct_scope',sc); }catch(e){} return; }
     if(prev===sc) return;
     try{ localStorage.setItem('oq_vocab_acct_scope',sc); }catch(e){}
+    /* Only a signed-in account reloads this page, and only once per account per
+       session. A guest scope must never reload it: the two scopes then chase each
+       other and the page reloads for ever, which is what a signed-in teacher saw
+       - the app never settled long enough for a picker to open. */
+    if(!sc||sc.indexOf('u-')!==0) return;
+    try{ if(sessionStorage.getItem('oq_vocab_acct_reloaded')===sc) return; sessionStorage.setItem('oq_vocab_acct_reloaded',sc); }catch(e){}
     location.reload();
   }
   document.addEventListener('oq:identity',check);
